@@ -1,0 +1,81 @@
+/* 纯黑白极简配色（去除任何墨绿/青色强调色） */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #111111;
+  --md-primary-fg-color--light: #333333;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #111111;
+  --md-typeset-a-color: #111111;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0d0d0d;
+  --md-primary-fg-color--light: #262626;
+  --md-primary-fg-color--dark: #000000;
+  --md-accent-fg-color: #f0f0f0;
+  --md-typeset-a-color: #e5e5e5;
+}
+
+/* 链接使用下划线区分，保持黑白纯粹感 */
+.md-typeset a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(128, 128, 128, 0.45);
+}
+
+.md-typeset a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* 隐藏桌面端左侧导航栏顶部重复的书名标题 */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
+}
+
+/* 隐藏首页冗余的大标题 */
+.hidden-title {
+  display: none;
+}
+
+/* 优化中文阅读排版与行距 */
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h2 {
+  margin-top: 2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset blockquote {
+  border-left-width: 0.25rem;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.8rem;
+}
+
+/* 提示框也采用克制的黑白灰风格 */
+.md-typeset .admonition,
+.md-typeset details {
+  border-color: #333333;
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: currentColor;
+}
