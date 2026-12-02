@@ -6,6 +6,7 @@
   --md-primary-bg-color: #ffffff;
   --md-accent-fg-color: #111111;
   --md-typeset-a-color: #111111;
+  --md-default-fg-color: #333333;
 }
 
 [data-md-color-scheme="slate"] {
@@ -27,6 +28,39 @@
   text-decoration-color: currentColor;
 }
 
+/* 全宽三栏布局，消除宽屏左右过大留白（参考 ai-agent-book 布局比例） */
+.md-grid {
+  max-width: 100%;
+}
+
+.md-header__inner {
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+}
+
+.md-main__inner {
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    width: 13.5rem;
+  }
+
+  .md-sidebar--secondary {
+    width: 13.5rem;
+  }
+
+  .md-content__inner {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
 /* 隐藏桌面端左侧导航栏顶部重复的书名标题 */
 @media screen and (min-width: 76.25em) {
   .md-nav--primary > .md-nav__title {
@@ -39,25 +73,71 @@
   display: none;
 }
 
-/* 优化中文阅读排版与行距 */
+/* 优化中文阅读排版：去除标题分割线，拉大标题与正文的字重、字号和明暗对比 */
 .md-typeset {
   font-size: 0.85rem;
   line-height: 1.8;
 }
 
+[data-md-color-scheme="default"] .md-typeset h1,
+[data-md-color-scheme="default"] .md-typeset h2,
+[data-md-color-scheme="default"] .md-typeset h3,
+[data-md-color-scheme="default"] .md-typeset h4 {
+  color: #000000;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4 {
+  color: #ffffff;
+}
+
 .md-typeset h1 {
+  font-size: 1.9rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.2rem;
 }
 
 .md-typeset h2 {
-  margin-top: 2rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-top: 2.6rem;
+  margin-bottom: 0.8rem;
+  border-bottom: none;
+}
+
+.md-typeset h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 1.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.md-typeset h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* 有序列表条目标题间留出呼吸感 */
+.md-typeset ol > li {
+  margin-bottom: 1.1rem;
+}
+
+.md-typeset ol > li > ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.md-typeset ol > li > ul > li {
+  margin-bottom: 0.2rem;
 }
 
 .md-typeset blockquote {
-  border-left-width: 0.25rem;
+  border-left-width: 0.2rem;
 }
 
 .md-typeset table:not([class]) {

@@ -3,7 +3,7 @@
 [![Deploy MkDocs](https://github.com/huangy-coder/libra-book/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/huangy-coder/libra-book/actions/workflows/deploy-pages.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-> **在线阅读**：[https://huangy-coder.github.io/libra-book/](https://huangy-coder.github.io/libra-book/)
+> **在线阅读**：<https://huangy-coder.github.io/libra-book/>
 
 本书面向房建公司管理者、项目经理、物资总监、内控审计及智慧工地架构师，以**“猫鼠游戏”**的双重视角，复盘 1998–2021 年中国房地产开发大周期下的工地物料防偷盗技术演进与攻防实战。
 
